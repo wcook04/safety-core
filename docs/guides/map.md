@@ -16,6 +16,9 @@ configured guidance; execution is not assessed.*
 
 ## Opening it
 
+- [Open the interactive map on GitHub Pages](https://wcook04.github.io/safety-core/).
+  It starts with a sample project. Choose **Recorded example** to step through
+  the published Claude Haiku session described below.
 - `doctrine.py map --serve` runs the map on your computer. It redraws each time you
   save doctrine.toml or move files, and keeps your selection, zoom and position.
 - `doctrine.py map --out doctrine-map.html` writes a single file with the graph inside.
