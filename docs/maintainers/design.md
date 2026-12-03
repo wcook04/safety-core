@@ -49,12 +49,20 @@ The small command and hook core stays at the root. The viewer and guides have se
 | `doctrine.py` | the tool, standard library only: init, build, check, explain, map, log-error |
 | `hooks.py` | the Claude Code hooks; its `CHECKS` and `WIRING` are literals that `doctrine.py` reads with `ast` |
 | `viewer/map.html` | the viewer, one self-contained file |
+| `viewer/site/`, `scripts/build_pages.py` | the public site projects the viewer, map guide and experiment report into GitHub Pages |
 | `docs/guides/agent-setup.md` | what an agent does to adopt a doctrine, and what it reports |
 
 `init` copies the doctrine, `safety.py`, `doctrine.py`, `hooks.py` and the viewer into the target's
 `.doctrine/` folder and wires the ordinary hooks into `.claude/settings.json`.
 There is no global package installation. Local state (session records, the built graph, the mistakes log) stays in
 `.doctrine/` and is ignored by git.
+
+The Pages builder places a shared header around the existing map and renders the
+map guide and experiment report from their Markdown sources. The header uses the
+[Plectis family's SVG mark](https://github.com/wcook04/wcook04.github.io/blob/main/assets/family/marks/plectis.svg)
+and shares the family sites' `plectis-theme` preference. The site assets and the
+Markdown build dependency are used by GitHub Pages. Local installation still
+copies the self-contained viewer.
 
 ## Inputs, processing and outputs
 

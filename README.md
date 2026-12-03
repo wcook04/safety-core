@@ -9,6 +9,7 @@ which are only written instructions. A browser map shows those connections.
 The examples below run without an AI account.
 
 [Explore the interactive map](https://wcook04.github.io/safety-core/) ·
+[Read the map guide and experiment](https://wcook04.github.io/safety-core/readers/map.html) ·
 [Watch the experiment](https://www.youtube.com/watch?v=ayl3sOCwaHQ) ·
 [Try the checks](#try-the-checks-without-an-agent) ·
 [Copy into a project](#what-happens-after-cloning) ·
@@ -291,7 +292,7 @@ detection. See [hook details and limits](docs/maintainers/hooks.md).
 | [safety.py](safety.py), [doctrine.py](doctrine.py) | Setup, generation, checks and the local map server. |
 | [hooks.py](hooks.py), [hooks/](hooks/) | Programs Claude Code calls during a task, and settings that enable them. |
 | [viewer/map.html](viewer/map.html) | The browser map. |
-| [Pages workflow](.github/workflows/pages.yml) | Publishes the map, sample graph and recorded example on [GitHub Pages](https://wcook04.github.io/safety-core/). |
+| [viewer/site/](viewer/site/) and [Pages builder](scripts/build_pages.py) | Add the public header, two readers and map SVG download for [GitHub Pages](https://wcook04.github.io/safety-core/). |
 | [examples/](examples/) | Sample project and simulated assistant requests. |
 | [tests/](tests/) | Checks for setup, generation, hooks and reported coverage. |
 | [sources/](sources/) | Attributed source excerpts and their local mappings. |
