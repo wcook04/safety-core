@@ -1,12 +1,16 @@
-name: Publish the Safety Core map
+name: Publish Safety Core
 
 on:
   push:
     branches: [main]
     paths:
       - .github/workflows/pages.yml
-      - viewer/map.html
+      - viewer/**
+      - scripts/build_pages.py
       - examples/graph.sample.json
+      - docs/guides/map.md
+      - docs/img/**
+      - docs/reference/agent-runs-20261018.md
       - docs/reference/agent-runs-20261018-trace-hook.json
   workflow_dispatch:
 
@@ -32,12 +36,13 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      - name: Assemble the public viewer
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.13'
+      - name: Build the map and readers
         run: |
-          mkdir -p _site/examples _site/docs/reference
-          cp viewer/map.html _site/index.html
-          cp examples/graph.sample.json _site/examples/
-          cp docs/reference/agent-runs-20261018-trace-hook.json _site/docs/reference/
+          python -m pip install --no-deps markdown-it-py==4.2.0 mdurl==0.1.2
+          python scripts/build_pages.py --out _site
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: _site

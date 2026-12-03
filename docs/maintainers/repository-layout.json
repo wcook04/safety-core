@@ -71,10 +71,18 @@
       ]
     },
     "viewer": {
-      "purpose": "self-contained map viewer source",
+      "purpose": "self-contained map viewer and public site sources",
       "suffixes": [
-        ".html"
+        ".html",
+        ".css",
+        ".js",
+        ".svg"
       ]
+    },
+    "viewer/site": {
+      "purpose": "public-only shared header, reader styles, theme preference and SVG download assets",
+      "suffixes": [".css", ".js", ".svg"],
+      "guide": "docs/maintainers/design.md"
     },
     "skills/repository-organization": {
       "purpose": "Workflow and portable checks for extending each project\u2019s own folder organisation",
