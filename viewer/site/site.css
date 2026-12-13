@@ -36,7 +36,10 @@
 .site-header a { color: inherit; text-decoration: none; }
 .site-header a:hover, .reader-editions a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .site-header a:focus-visible, .site-reader :focus-visible { outline: 2px solid var(--site-accent); outline-offset: 3px; }
-.site-title { justify-self: start; font: 500 21px/1.1 var(--site-serif); white-space: nowrap; }
+/* The header starts with the family lockup: Will Cook's plait and name open his home page; after a
+   short rule, "Safety Core" opens this site's front page. */
+.fam-lockup { justify-self: start; display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+.site-title { font: 500 21px/1.1 var(--site-serif); white-space: nowrap; }
 .site-links, .site-utilities { display: flex; align-items: center; gap: 18px; }
 .site-links a {
   padding: 10px 2px 9px;
@@ -47,7 +50,10 @@
 }
 .site-links a[aria-current] { color: var(--site-ink); border-color: var(--site-accent); }
 .site-utilities { justify-self: end; gap: 10px; }
-.fam-lockup__home { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding-left: 10px; border-left: 1px solid var(--site-rule); }
+.fam-lockup__home { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; margin-left: -4px; padding: 0 6px 0 4px; border-radius: 8px; }
+.site-header .fam-lockup__home:hover { text-decoration: none; background: var(--site-hover); }
+.fam-lockup__rule { flex: none; width: 1px; height: 22px; background: var(--site-muted); opacity: 0.45; }
+@media (forced-colors: active) { .fam-lockup__rule { background: CanvasText; } }
 .fam-lockup__home img { display: block; flex: none; }
 .fam-lockup__owner { font-size: 14px; font-weight: 650; white-space: nowrap; }
 .site-theme {

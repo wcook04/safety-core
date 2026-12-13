@@ -36,17 +36,20 @@ def site_header(prefix, *, on_map):
     skip = 'Skip to the map' if on_map else 'Skip to the article'
     return f'''<a class="site-skip" href="#main-content">{skip}</a>
 <header class="site-header">
-  <a class="site-title" href="{prefix}">Safety Core</a>
+  <span class="fam-lockup">
+    <a class="fam-lockup__home" href="{HOME}" rel="author" aria-label="Will Cook, home page" title="All of Will Cook’s projects and videos">
+      <img src="{prefix}assets/plectis.svg" alt="" width="26" height="26" decoding="async">
+      <span class="fam-lockup__owner" translate="no">Will Cook</span>
+    </a>
+    <span class="fam-lockup__rule" aria-hidden="true"></span>
+    <a class="site-title fam-lockup__site" href="{prefix}">Safety Core</a>
+  </span>
   <nav class="site-links" aria-label="Safety Core">
     <a href="{prefix}"{map_active}>Map</a>
     <a href="{prefix}readers/map.html"{reader_active}>Readers</a>
   </nav>
   <div class="site-utilities">
     <button class="site-theme" type="button" role="switch" aria-label="Dark theme" aria-checked="false" data-theme-toggle hidden><span></span></button>
-    <a class="fam-lockup__home" href="{HOME}" rel="author">
-      <img src="{prefix}assets/plectis.svg" alt="" width="26" height="26" decoding="async">
-      <span class="fam-lockup__owner" translate="no">Will Cook</span>
-    </a>
   </div>
 </header>'''
 
