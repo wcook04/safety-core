@@ -58,7 +58,9 @@ There is no global package installation. Local state (session records, the built
 `.doctrine/` and is ignored by git.
 
 The Pages builder places a shared header around the existing map and renders the
-map guide and experiment report from their Markdown sources. The header uses the
+map guide and experiment report from their Markdown sources. The header starts
+with Will Cook's plait and name, which open his home page, then a short rule and
+"Safety Core", which opens this site's front page. The plait is the
 [Plectis family's SVG mark](https://github.com/wcook04/wcook04.github.io/blob/main/assets/family/marks/plectis.svg)
 and shares the family sites' `plectis-theme` preference. The site assets and the
 Markdown build dependency are used by GitHub Pages. Local installation still
